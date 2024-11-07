@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -50,6 +52,13 @@
           <a href="https://www.metmuseum.org/art/collection/search/544442">View on The Met website</a>
         </figcaption>
       </figure>
+    </section>
+
+    <section class="collection container" aria-labelledby="collection-title">
+      <h2 id="collection-title">Collection</h2>
+      <p class="status" id="status" role="status">Loading the collection…</p>
+      <ul class="gallery" id="gallery" role="list"></ul>
+      <noscript><p>Turn on JavaScript to browse the collection.</p></noscript>
     </section>
   </main>
 

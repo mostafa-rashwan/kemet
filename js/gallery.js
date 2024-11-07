@@ -1,0 +1,26 @@
+function createCard(object) {
+  const image = document.createElement("img");
+  image.src = object.image;
+  image.alt = ""; // The title right below already names the object.
+  image.loading = "lazy";
+
+  const title = document.createElement("h3");
+  title.textContent = object.title;
+
+  const date = document.createElement("p");
+  date.textContent = object.date;
+
+  const link = document.createElement("a");
+  link.className = "card-link";
+  link.href = object.url;
+  link.append(image, title, date);
+
+  const card = document.createElement("li");
+  card.className = "card";
+  card.append(link);
+  return card;
+}
+
+export function renderGallery(list, objects) {
+  list.replaceChildren(...objects.map(createCard));
+}
