@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/controls.css">
   <link rel="stylesheet" href="css/gallery.css">
   <script type="module" src="js/main.js"></script>
 </head>
@@ -56,7 +57,41 @@
 
     <section class="collection container" aria-labelledby="collection-title">
       <h2 id="collection-title">Collection</h2>
-      <p class="status" id="status" role="status">Loading the collection…</p>
+
+      <form class="controls" id="controls" role="search" hidden>
+        <div class="field">
+          <label for="q">Search</label>
+          <input id="q" name="q" type="search" placeholder="Try Thebes or lion" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="period">Period</label>
+          <select id="period" name="period">
+            <option value="">All periods</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="material">Main material</label>
+          <select id="material" name="material">
+            <option value="">All materials</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort" name="sort">
+            <option value="oldest">Oldest first</option>
+            <option value="newest">Newest first</option>
+            <option value="tallest">Tallest first</option>
+            <option value="smallest">Smallest first</option>
+            <option value="title">Title</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="results-bar">
+        <p class="status" id="status" role="status">Loading the collection…</p>
+        <button class="text-button" id="clear" type="button" hidden>Clear filters</button>
+      </div>
+
       <ul class="gallery" id="gallery" role="list"></ul>
       <noscript><p>Turn on JavaScript to browse the collection.</p></noscript>
     </section>
