@@ -12,7 +12,8 @@ function createCard(object) {
 
   const link = document.createElement("a");
   link.className = "card-link";
-  link.href = object.url;
+  link.href = `?object=${object.id}`;
+  link.dataset.objectId = object.id;
   link.append(image, title, date);
 
   const card = document.createElement("li");

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/controls.css">
   <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/dialog.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -96,6 +97,23 @@
       <noscript><p>Turn on JavaScript to browse the collection.</p></noscript>
     </section>
   </main>
+
+  <dialog class="object-dialog" id="object-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <img alt="">
+      <div class="dialog-text">
+        <form method="dialog">
+          <button class="text-button">Close</button>
+        </form>
+        <h2 id="dialog-title"></h2>
+        <dl class="facts"></dl>
+        <p class="dialog-links">
+          <a data-museum-link>View on The Met website</a>
+          <a data-image-link>Open full-size image</a>
+        </p>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container">
