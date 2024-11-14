@@ -1,3 +1,5 @@
+import { createScaleFigure } from "./scale.js";
+
 const FACTS = [
   ["Date", (object) => object.date],
   ["Period", (object) => object.period],
@@ -25,6 +27,7 @@ export function setUpDialog(dialog, onClose) {
   const image = dialog.querySelector("img");
   const title = dialog.querySelector("h2");
   const facts = dialog.querySelector("dl");
+  const scale = dialog.querySelector("[data-scale]");
   const museumLink = dialog.querySelector("[data-museum-link]");
   const imageLink = dialog.querySelector("[data-image-link]");
 
@@ -45,6 +48,7 @@ export function setUpDialog(dialog, onClose) {
           createFact(fact, object),
         ),
       );
+      scale.replaceChildren(...[createScaleFigure(object)].filter(Boolean));
       museumLink.href = object.url;
       imageLink.href = object.imageLarge;
 
