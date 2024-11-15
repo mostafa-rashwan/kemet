@@ -1,0 +1,91 @@
+.timeline {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.timeline[hidden] {
+  display: none;
+}
+
+.timeline-readout {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* On small screens the chart scrolls sideways to keep the bars tappable. */
+.timeline-scroll {
+  position: relative;
+  overflow-x: auto;
+}
+
+.timeline-plot,
+.timeline-axis {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(1.5rem, 1fr));
+}
+
+.timeline-plot {
+  height: 10rem;
+  padding-top: var(--space-3);
+  border-bottom: 1px solid var(--ink-soft);
+}
+
+.timeline-axis {
+  padding-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.timeline-axis span {
+  width: 0;
+  white-space: nowrap;
+}
+
+/* The whole column can be clicked, not only the visible bar. */
+.timeline-bar {
+  position: relative;
+  grid-row: 1;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.timeline-bar:disabled {
+  cursor: default;
+}
+
+.timeline-bar:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Grey is every object, blue is those that match the filters. */
+.timeline-bar::before,
+.timeline-bar::after {
+  position: absolute;
+  inset: auto 1px 0;
+  height: calc(var(--total) * 100%);
+  content: "";
+  background: var(--line);
+}
+
+.timeline-bar::after {
+  height: calc(var(--matches) * 100%);
+  background: var(--accent);
+}
+
+.timeline-bar:hover:enabled::before {
+  background: var(--ink-soft);
+}
+
+.has-selection .timeline-bar[aria-pressed="false"]::after {
+  opacity: 0.35;
+}
+
+.timeline-peak {
+  position: absolute;
+  inset: auto 0 100%;
+  font-size: var(--text-sm);
+}

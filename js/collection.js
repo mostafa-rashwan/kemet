@@ -42,10 +42,20 @@ export const DEFAULT_FILTERS = Object.freeze({
   q: "",
   period: "",
   material: "",
+  century: "",
   sort: "oldest",
 });
 
 const midYear = (object) => (object.startYear + object.endYear) / 2;
+
+/** Numbers centuries by their first year: -14 starts in 1400 BCE, 1 in 100 CE. */
+export const centuryOf = (object) => Math.floor(midYear(object) / 100);
+
+export function centuryLabel(century) {
+  const start = century * 100;
+  if (century < 0) return `${-start}–${-start - 99} BCE`;
+  return `${start || 1}–${start + 99} CE`;
+}
 
 // Objects without a recorded height always go last.
 const byHeight = (direction) => (a, b) => {
@@ -89,6 +99,7 @@ export function filterObjects(objects, filters) {
     (object) =>
       (!filters.period || periodGroup(object) === filters.period) &&
       (!filters.material || materialGroup(object) === filters.material) &&
+      (!filters.century || centuryOf(object) === Number(filters.century)) &&
       matchesSearch(object, filters.q.trim()),
   );
 }
@@ -106,6 +117,7 @@ export function parseFilters(search) {
     q: params.get("q") ?? "",
     period: oneOf("period", PERIOD_NAMES),
     material: oneOf("material", MATERIAL_NAMES),
+    century: /^-?\d+$/.test(params.get("century")) ? params.get("century") : "",
     sort: oneOf("sort", Object.keys(SORTS)),
   };
 }

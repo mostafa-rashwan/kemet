@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/controls.css">
+  <link rel="stylesheet" href="css/timeline.css">
   <link rel="stylesheet" href="css/gallery.css">
   <link rel="stylesheet" href="css/dialog.css">
   <link rel="stylesheet" href="css/scale.css">
@@ -88,6 +89,14 @@
           </select>
         </div>
       </form>
+
+      <div class="timeline" id="timeline" role="group" aria-label="Objects by century" hidden>
+        <p class="timeline-readout" data-readout></p>
+        <div class="timeline-scroll">
+          <div class="timeline-plot" data-plot></div>
+          <div class="timeline-axis" data-axis aria-hidden="true"></div>
+        </div>
+      </div>
 
       <div class="results-bar">
         <p class="status" id="status" role="status">Loading the collection…</p>
