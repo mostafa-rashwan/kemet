@@ -23,15 +23,30 @@ function createFact([label, getValue], object) {
   return row;
 }
 
-export function setUpDialog(dialog, onClose) {
+export function setUpDialog(dialog, { saved, onSave, onClose }) {
   const image = dialog.querySelector("img");
   const title = dialog.querySelector("h2");
   const facts = dialog.querySelector("dl");
+  const saveButton = dialog.querySelector("[data-save]");
   const scale = dialog.querySelector("[data-scale]");
   const museumLink = dialog.querySelector("[data-museum-link]");
   const imageLink = dialog.querySelector("[data-image-link]");
 
-  dialog.addEventListener("close", onClose);
+  let current;
+
+  function showSaved() {
+    const isSaved = saved.has(current.id);
+    saveButton.textContent = isSaved ? "Saved" : "Save object";
+    saveButton.setAttribute("aria-pressed", isSaved);
+  }
+
+  saveButton.addEventListener("click", () => {
+    saved.toggle(current.id);
+    showSaved();
+    onSave();
+  });
+
+  dialog.addEventListener("close", () => onClose(current));
   dialog.addEventListener("click", (event) => {
     // The content fills the dialog, so a click on the dialog itself can only
     // be a click on the backdrop.
@@ -40,6 +55,8 @@ export function setUpDialog(dialog, onClose) {
 
   return {
     open(object) {
+      current = object;
+      showSaved();
       image.src = object.image;
       image.alt = object.title;
       title.textContent = object.title;

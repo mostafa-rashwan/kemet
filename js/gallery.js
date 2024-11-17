@@ -1,4 +1,4 @@
-function createCard(object) {
+function createCard(object, isSaved) {
   const image = document.createElement("img");
   image.src = object.image;
   image.alt = ""; // The title right below already names the object.
@@ -8,7 +8,7 @@ function createCard(object) {
   title.textContent = object.title;
 
   const date = document.createElement("p");
-  date.textContent = object.date;
+  date.textContent = isSaved ? `${object.date}, saved` : object.date;
 
   const link = document.createElement("a");
   link.className = "card-link";
@@ -22,6 +22,8 @@ function createCard(object) {
   return card;
 }
 
-export function renderGallery(list, objects) {
-  list.replaceChildren(...objects.map(createCard));
+export function renderGallery(list, objects, saved) {
+  list.replaceChildren(
+    ...objects.map((object) => createCard(object, saved.has(object.id))),
+  );
 }

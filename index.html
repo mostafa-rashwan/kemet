@@ -101,6 +101,10 @@
       <div class="results-bar">
         <p class="status" id="status" role="status">Loading the collection…</p>
         <button class="text-button" id="clear" type="button" hidden>Clear filters</button>
+        <label class="saved-filter" id="saved-filter" hidden>
+          <input type="checkbox">
+          <span></span>
+        </label>
       </div>
 
       <ul class="gallery" id="gallery" role="list"></ul>
@@ -116,6 +120,7 @@
           <button class="text-button">Close</button>
         </form>
         <h2 id="dialog-title"></h2>
+        <button class="button" type="button" data-save></button>
         <dl class="facts"></dl>
         <div data-scale></div>
         <p class="dialog-links">

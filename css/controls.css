@@ -49,3 +49,39 @@
   border: 0;
   cursor: pointer;
 }
+
+.button {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  color: var(--surface);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  cursor: pointer;
+}
+
+.button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--surface);
+}
+
+.saved-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;
+  margin-inline-start: auto;
+  cursor: pointer;
+}
+
+.saved-filter[hidden] {
+  display: none;
+}
+
+.saved-filter input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
