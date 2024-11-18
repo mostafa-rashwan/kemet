@@ -11,6 +11,7 @@ import { setUpDialog } from "./dialog.js";
 import { renderGallery } from "./gallery.js";
 import { createSavedObjects } from "./saved.js";
 import { setUpTimeline } from "./timeline.js";
+import { growImage } from "./transition.js";
 
 const gallery = document.querySelector("#gallery");
 const status = document.querySelector("#status");
@@ -102,7 +103,11 @@ function start(objects) {
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     history.pushState({ openedHere: true }, "", getUrl(link.dataset.objectId));
-    showObjectFromUrl();
+    growImage(
+      link.querySelector("img"),
+      dialogElement.querySelector("img"),
+      showObjectFromUrl,
+    );
   });
 
   addEventListener("popstate", () => {

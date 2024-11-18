@@ -1,0 +1,11 @@
+/* The only animation on the site: a card's image grows into the dialog. */
+::view-transition-group(*) {
+  animation-duration: 300ms;
+}
+
+::view-transition-old(object-image),
+::view-transition-new(object-image) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
