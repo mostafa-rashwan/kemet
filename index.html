@@ -109,6 +109,13 @@
       </div>
 
       <ul class="gallery" id="gallery" role="list"></ul>
+      <script>
+        // Browsers block JavaScript modules in pages opened straight from disk.
+        if (location.protocol === "file:") {
+          document.querySelector("#status").textContent =
+            "The collection needs a local web server. See “Run it” in README.md.";
+        }
+      </script>
       <noscript><p>Turn on JavaScript to browse the collection.</p></noscript>
     </section>
   </main>
