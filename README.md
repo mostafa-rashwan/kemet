@@ -50,6 +50,7 @@ npm test
 | `js/scale.js` | Size comparison drawing |
 | `js/dialog.js` | Object details |
 | `scripts/fetch-objects.mjs` | Collects the data |
+| `scripts/save-images.py` | Saves small copies of the first images |
 | `tests/` | Tests for filters, dates, scale and the saved data |
 
 ## Data
@@ -66,5 +67,7 @@ scarab and its cord. The script keeps a size only when it clearly describes the
 whole object, so 95 of the 111 objects have a height to compare.
 
 Data and images come from
-[The Met Open Access](https://www.metmuseum.org/openaccess), and images load from
-the museum's own server. This project is not affiliated with the museum.
+[The Met Open Access](https://www.metmuseum.org/openaccess), under the CC0 licence.
+The first 17 images are stored in the project as small WebP files so the page
+opens quickly. The others load from the museum's server, and a placeholder
+appears if one fails. This project is not affiliated with the museum.

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import { test } from "node:test";
 import {
   DEFAULT_FILTERS,
@@ -121,5 +121,16 @@ test("every saved object has the data the site needs", async () => {
     assert.ok(object.startYear <= object.endYear, `years of ${object.id}`);
     assert.notEqual(periodGroup(object), "Other", `period of ${object.id}`);
     assert.notEqual(materialGroup(object), "Other", `material of ${object.id}`);
+  }
+});
+
+test("every image listed as local exists and belongs to an object", async () => {
+  const root = new URL("../", import.meta.url);
+  const read = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
+  const objectIds = new Set((await read("data/objects.json")).map(({ id }) => id));
+
+  for (const id of await read("data/local-images.json")) {
+    assert.ok(objectIds.has(id), `object ${id}`);
+    await access(new URL(`images/objects/${id}.webp`, root));
   }
 });
