@@ -9,6 +9,7 @@ import { setUpControls } from "./controls.js";
 import { loadObjects } from "./data.js";
 import { setUpDialog } from "./dialog.js";
 import { renderGallery } from "./gallery.js";
+import { handleMissingImages } from "./images.js";
 import { createSavedObjects } from "./saved.js";
 import { setUpTimeline } from "./timeline.js";
 import { growImage } from "./transition.js";
@@ -133,6 +134,8 @@ function start(objects) {
   timeline.reveal();
   showObjectFromUrl();
 }
+
+handleMissingImages();
 
 try {
   start(await loadObjects());
