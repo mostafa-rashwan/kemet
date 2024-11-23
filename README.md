@@ -5,6 +5,8 @@ The Metropolitan Museum of Art by date, material and real size. It is built with
 plain HTML, CSS and JavaScript, with no framework, no build step and no
 dependencies.
 
+**[Open the live site](https://mostafa-rashwan.github.io/kemet/)**
+
 ![The collection filtered to stone objects, with a bar for each century](docs/collection.jpg)
 
 ## Features
