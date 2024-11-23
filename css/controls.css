@@ -61,7 +61,7 @@
   cursor: pointer;
 }
 
-.button[aria-pressed="true"] {
+.button.is-saved {
   color: var(--accent);
   background: var(--surface);
 }

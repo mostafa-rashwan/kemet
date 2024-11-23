@@ -36,8 +36,8 @@ export function setUpDialog(dialog, { saved, onSave, onClose }) {
 
   function showSaved() {
     const isSaved = saved.has(current.id);
-    saveButton.textContent = isSaved ? "Saved" : "Save object";
-    saveButton.setAttribute("aria-pressed", isSaved);
+    saveButton.textContent = isSaved ? "Remove from saved" : "Save object";
+    saveButton.classList.toggle("is-saved", isSaved);
   }
 
   saveButton.addEventListener("click", () => {
