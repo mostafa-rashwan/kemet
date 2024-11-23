@@ -8,13 +8,13 @@ import {
 import { setUpControls } from "./controls.js";
 import { loadObjects } from "./data.js";
 import { setUpDialog } from "./dialog.js";
-import { renderGallery } from "./gallery.js";
+import { setUpGallery } from "./gallery.js";
 import { handleMissingImages } from "./images.js";
 import { createSavedObjects } from "./saved.js";
 import { setUpTimeline } from "./timeline.js";
 import { growImage } from "./transition.js";
 
-const gallery = document.querySelector("#gallery");
+const galleryElement = document.querySelector("#gallery");
 const status = document.querySelector("#status");
 const clearButton = document.querySelector("#clear");
 const form = document.querySelector("#controls");
@@ -26,6 +26,7 @@ function start(objects) {
   const saved = createSavedObjects();
   const savedCheckbox = savedFilter.querySelector("input");
   let filters = parseFilters(location.search);
+  const gallery = setUpGallery(galleryElement, objects);
   const controls = setUpControls(form, objects, update);
   const timeline = setUpTimeline(timelineElement, objects, (century) =>
     update({ century }),
@@ -48,7 +49,7 @@ function start(objects) {
     const savedObjects = objects.filter((object) => saved.has(object.id));
     const source = savedCheckbox.checked ? savedObjects : objects;
     const matches = filterObjects(source, filters);
-    renderGallery(gallery, sortObjects(matches, filters.sort), saved);
+    gallery.show(sortObjects(matches, filters.sort), saved);
     controls.show(filters);
     timeline.show(
       filterObjects(source, { ...filters, century: "" }),
@@ -87,18 +88,13 @@ function start(objects) {
     else dialog.close();
   }
 
-  function leaveObject(object) {
-    // Saving redraws the cards, so return focus to the new copy.
-    gallery
-      .querySelector(`[data-object-id="${object.id}"]`)
-      ?.focus({ preventScroll: true });
-
+  function leaveObject() {
     if (!getObjectFromUrl()) return; // Back was used, the address is right.
     if (history.state?.openedHere) history.back();
     else history.replaceState(null, "", getUrl());
   }
 
-  gallery.addEventListener("click", (event) => {
+  galleryElement.addEventListener("click", (event) => {
     const link = event.target.closest("[data-object-id]");
     // Let the browser handle "open in new tab" and similar clicks.
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;

@@ -46,7 +46,7 @@ export function setUpDialog(dialog, { saved, onSave, onClose }) {
     onSave();
   });
 
-  dialog.addEventListener("close", () => onClose(current));
+  dialog.addEventListener("close", onClose);
   dialog.addEventListener("click", (event) => {
     // The content fills the dialog, so a click on the dialog itself can only
     // be a click on the backdrop.
