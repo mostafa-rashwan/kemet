@@ -94,14 +94,15 @@ function start(objects) {
     else history.replaceState(null, "", getUrl());
   }
 
-  galleryElement.addEventListener("click", (event) => {
+  // Cards and the featured object at the top open the same dialog.
+  document.addEventListener("click", (event) => {
     const link = event.target.closest("[data-object-id]");
     // Let the browser handle "open in new tab" and similar clicks.
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     history.pushState({ openedHere: true }, "", getUrl(link.dataset.objectId));
     growImage(
-      link.querySelector("img"),
+      link.closest("li, figure").querySelector("img"),
       dialogElement.querySelector("img"),
       showObjectFromUrl,
     );
