@@ -68,7 +68,7 @@
   inset: auto 1px 0;
   height: calc(var(--total) * 100%);
   content: "";
-  background: var(--line);
+  background: var(--mark-muted);
 }
 
 .timeline-bar::after {

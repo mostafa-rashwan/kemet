@@ -13,11 +13,16 @@
   --space-4: 2.5rem;
   --space-5: 4rem;
 
+  /* Height of inputs and buttons, large enough to tap. */
+  --control-height: 2.75rem;
+
   /* One accent colour (lapis lazuli) on neutral greys. */
   --accent: #1d3f94;
   --ink: #16181d;
   --ink-soft: #555a64;
   --line: #d9dce1;
+  /* Chart marks need 3:1 contrast with the page, unlike decorative lines. */
+  --mark-muted: #8a909b;
   --surface: #ffffff;
   --surface-sunken: #f1f2f4;
 

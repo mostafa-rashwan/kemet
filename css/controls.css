@@ -21,7 +21,7 @@
 .field input,
 .field select {
   width: 100%;
-  min-height: 2.75rem;
+  min-height: var(--control-height);
   padding: var(--space-1);
   font: inherit;
   color: inherit;
@@ -35,11 +35,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-2);
-  min-height: 2.75rem;
+  min-height: var(--control-height);
 }
 
 .text-button {
-  min-height: 2.75rem;
+  min-height: var(--control-height);
   padding: 0;
   font: inherit;
   color: var(--accent);
@@ -52,7 +52,7 @@
 
 .button {
   justify-self: start;
-  min-height: 2.75rem;
+  min-height: var(--control-height);
   padding: var(--space-1) var(--space-2);
   font: inherit;
   color: var(--surface);
@@ -70,7 +70,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  min-height: 2.75rem;
+  min-height: var(--control-height);
   margin-inline-start: auto;
   cursor: pointer;
 }
