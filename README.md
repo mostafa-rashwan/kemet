@@ -54,7 +54,6 @@ npm test
 | `js/dialog.js` | Object details |
 | `scripts/fetch-objects.mjs` | Collects the data |
 | `scripts/site-object.mjs` | Cleans a museum record and chooses its size |
-| `scripts/save-images.py` | Saves small copies of the first images |
 | `tests/` | Tests for filters, dates, scale, museum records and saved objects |
 
 ## Data
@@ -73,6 +72,5 @@ all dates before the common era as BCE, because the museum mixes BCE and B.C.
 
 Data and images come from
 [The Met Open Access](https://www.metmuseum.org/openaccess), under the CC0 licence.
-The first 17 images are stored in the project as small WebP files so the page
-opens quickly. The others load from the museum's server, and a placeholder
-appears if one fails. This project is not affiliated with the museum.
+The script saves the address of each image, and the page loads the images from
+the museum's server. A placeholder appears if one fails. This project is not affiliated with the museum.
