@@ -50,10 +50,12 @@ npm test
 | `js/collection.js` | Grouping, filtering and sorting, with no page access |
 | `js/timeline.js` | Century chart |
 | `js/scale.js` | Size comparison drawing |
+| `js/gallery.js` | Object cards |
 | `js/dialog.js` | Object details |
 | `scripts/fetch-objects.mjs` | Collects the data |
+| `scripts/site-object.mjs` | Cleans a museum record and chooses its size |
 | `scripts/save-images.py` | Saves small copies of the first images |
-| `tests/` | Tests for filters, dates, scale and the saved data |
+| `tests/` | Tests for filters, dates, scale, museum records and saved objects |
 
 ## Data
 
@@ -66,7 +68,8 @@ npm run fetch-data
 
 The museum sometimes records several measurements for one object, such as a
 scarab and its cord. The script keeps a size only when it clearly describes the
-whole object, so 95 of the 111 objects have a height to compare.
+whole object, so 95 of the 111 objects have a height to compare. It also writes
+all dates before the common era as BCE, because the museum mixes BCE and B.C.
 
 Data and images come from
 [The Met Open Access](https://www.metmuseum.org/openaccess), under the CC0 licence.
